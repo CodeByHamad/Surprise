@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Someone Special</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #430614; 
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .page {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            background-position: center;
+            background-repeat: no-repeat;
+            animation: fadeIn 1.2s ease-in-out;
+            position: relative;
+        }
+
+        .active { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+        /* --- BACKGROUNDS --- */
+        #page1 { background-image: url('Background.png'); background-size: cover; }
+        #page2 { background-image: url('Background2.png'); background-size: contain; background-color: #e03c7e; position: relative; }
+        #page3 { background: url('Background3.png') no-repeat center center fixed; background-size: cover; }
+        #page4 { background: url('Background5.png') no-repeat center center fixed; background-size: cover; }
+
+        /* --- UI COMPONENTS --- */
+        .content-wrapper { text-align: center; max-width: 550px; color: white; transform: translateX(5%); position: relative; z-index: 10; }
+        .script-text { font-family: 'Dancing Script', cursive; font-size: 4.5rem; color: white; text-shadow: 0 0 20px #ff4d94; margin-bottom: 15px; }
+
+        .btn-main {
+            background: rgba(255, 77, 148, 0.1);
+            color: white;
+            border: 2px solid #ff4d94;
+            padding: 14px 70px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 0 15px #ff4d94;
+            transition: 0.4s ease;
+            backdrop-filter: blur(5px);
+            font-weight: 600;
+            position: relative;
+            z-index: 20;
+        }
+        .btn-main:hover { background: #ff4d94; transform: scale(1.05); }
+
+        .surprise-btn-container { position: absolute; top: 50%; right: 8%; transform: translateY(-50%); z-index: 20; }
+        .surprise-btn { 
+            background: rgba(255, 77, 148, 0.15); 
+            color: white; 
+            border: 2px solid #ff4d94; 
+            padding: 20px 40px; 
+            border-radius: 20px; 
+            font-size: 1.4rem; 
+            cursor: pointer; 
+            backdrop-filter: blur(10px); 
+            transition: 0.3s ease; 
+        }
+        .surprise-btn:hover { background: rgba(255, 77, 148, 0.4); box-shadow: 0 0 45px #ff4d94; transform: scale(1.03); }
+
+        .page-container { width: 90%; max-width: 1100px; padding: 40px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.2); text-align: center; position: relative; z-index: 10; }
+        .cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 30px 0; }
+        .card { background: rgba(255, 255, 255, 0.95); padding: 25px 15px; border-radius: 15px; border-top: 8px solid #ff4d94; transition: transform 0.3s ease; position: relative; z-index: 20; }
+        .card:hover { transform: translateY(-10px); }
+        .card-num { background: #ff4d94; color: white; width: 30px; height: 30px; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; }
+        .card-text { color: #430614; font-size: 0.95rem; line-height: 1.4; }
+
+        /* --- PAGE 4 TRANSPARENT BOX --- */
+        .final-card {
+            background: rgba(255, 255, 255, 0.1); /* Transparent White */
+            backdrop-filter: blur(10px); /* Blur effect for readability */
+            -webkit-backdrop-filter: blur(10px);
+            width: 90%;
+            max-width: 600px;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            position: relative;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 10;
+            color: #ffffff; /* Global white text */
+        }
+        .final-card::before {
+            content: '';
+            position: absolute;
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+        }
+        .final-message-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #ffffff; /* White font */
+            line-height: 1.4;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .final-card p {
+            color: #ffffff; /* Ensures body text is white */
+            text-shadow: 0 1px 5px rgba(0,0,0,0.2);
+        }
+
+        /* --- UTILS --- */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .heart-icon { font-size: 2.5rem; color: white; animation: pulse 2s infinite; margin-bottom: 10px; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        @media (max-width: 900px) {
+            .cards-grid { grid-template-columns: repeat(2, 1fr); }
+            .page-container { width: 95%; }
+            .final-card { padding: 30px; }
+        }
+
+        /* ❤️ FALLING HEARTS */
+        #hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .heart {
+            position: absolute;
+            top: -20px;
+            color: #ff4d94;
+            font-size: 18px;
+            animation: fall linear forwards;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+
+        /* ✍️ typing effect cursor */
+        #typedText::after {
+            content: "|";
+            color: white; /* White cursor */
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div id="hearts-container"></div>
+
+    <div id="page1" class="page active">
+        <div class="content-wrapper">
+            <div class="heart-icon">♥</div>
+            <p style="text-shadow: 0 0 10px #ff4d94; margin-bottom: 5px;">For Someone Special ♡</p>
+            <h1 style="font-weight: 300; font-size: 2.8rem; color: white;">A little universe,</h1>
+            <div class="script-text">just for you ♡</div>
+            <!-- <p style="margin-bottom: 35px; letter-spacing: 2px; color: white;">✨ Happy Birthday Tasneem ✨</p> -->
+            <button class="btn-main" onclick="showPage(2)">Start ✨</button>
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <div class="surprise-btn-container">
+            <button class="surprise-btn" onclick="showPage(3)">Wanna see<br>surprise? 💌</button>
+        </div>
+    </div>
+
+    <div id="page3" class="page">
+        <div class="page-container">
+            <h2 class="script-text" style="font-size: 3rem; color: white;">A few little things...</h2>
+            <div class="cards-grid">
+                <div class="card"><div class="card-num">01</div><p class="card-text">You're like the moon on a dark night—quietly beautiful and impossible to ignore. 🌙</p></div>
+                <div class="card"><div class="card-num">02</div><p class="card-text">You have this rare magic that makes ordinary moments feel extraordinary. ✨</p></div>
+                <div class="card"><div class="card-num">03</div><p class="card-text">Some people come like a blessing and stay like a constant reason to smile. ☁️</p></div>
+                <div class="card"><div class="card-num">04</div><p class="card-text">You're not just special, you're a once-in-a-lifetime kind of person. 💫</p></div>
+            </div>
+            <button class="btn-main" onclick="showPage(4); startTyping();">Last Message 💌</button>
+        </div>
+    </div>
+
+    <div id="page4" class="page">
+        <div class="final-card">
+            <p id="typedText" class="final-message-text"></p>
+            <p style="margin-top: 15px; margin-bottom: 15px; font-weight: 600; font-size: 1.2rem;">
+                Forever & Always ♡
+            </p>
+            <p style="font-weight: 600; line-height: 1.6;">
+                I know you don't have need my gift because they do not matter to you but kiya kro'n, you still matter to me more than I can say !!!!!!
+            </p>
+        </div>
+        <button class="btn-main" style="margin-top: 30px;" onclick="location.reload();">Replay ✨</button>
+    </div>
+
+    <script>
+        function showPage(pageNum) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+                page.style.display = 'none';
+            });
+            const nextPage = document.getElementById('page' + pageNum);
+            nextPage.classList.add('active');
+            nextPage.style.display = 'flex';
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+            heart.style.fontSize = (10 + Math.random() * 20) + "px";
+            document.getElementById("hearts-container").appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+
+        const message = `"To someone who makes life brighter just by being in it...May your year be as beautiful as your heart... Happy Birthday! ♡"`;
+
+        function startTyping() {
+            let i = 0;
+            const el = document.getElementById("typedText");
+            el.innerHTML = "";
+            function type() {
+                if (i < message.length) {
+                    el.innerHTML += message.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                }
+            }
+            type();
+        }
+    </script>
+</body>
+</html>
